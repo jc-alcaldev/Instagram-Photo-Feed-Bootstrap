@@ -1,27 +1,102 @@
-body{
-background-color: gray;
-margin: 0;
+/* --- style.css --- */
+
+body {
+    /* Color de fondo típico de Instagram/Webs de contenido */
+    background-color: #FAFAFA; 
+    margin: 0;
+    padding-top: 56px; /* Deja espacio para la navbar fija de Bootstrap (sticky-top) */
 }
-header{
-background: white;
-padding: 10px;
+
+/* 1. ESTILOS DE LA BARRA DE NAVEGACIÓN */
+.navbar {
+    background-color: #000000 !important;
+    border-bottom: 1px solid #262626;
 }
-header h1{
-margin: 0;
+.navbar-brand .fa-instagram {
+    /* Color de marca de Instagram (usaremos un azul/violeta intenso) */
+    background: linear-gradient(
+        45deg, 
+        #feda75,   /* Amarillo */
+        #fa7e1e,   /* Naranja */
+        #d62d7c,   /* Rosado/Magenta */
+        #962fbf,   /* Violeta */
+        #515bd4    /* Azul */
+    );
+    
+    /* 2. Decirle al fondo que no se repita */
+    background-repeat: no-repeat;
+    
+    /* 3. CLAVE: Recortar el fondo solo dentro de la forma del texto/icono */
+    -webkit-background-clip: text;
+    
+    /* 4. CLAVE: Hacer que el color del texto sea transparente para que se vea el fondo recortado */
+    -webkit-text-fill-color: transparent;
+    
+    /* 5. Asegurar que la opacidad no interfiera (aunque rara vez es necesario) */
+    opacity: 1;
+
+    /* Necesitamos quitar la regla anterior que forzaba un color sólido */
+    color: initial !important;
 }
-div .post{
-    width: 600px;
-background: white;
+.navbar-brand span {
+    color: #FFFFFF !important; /* Texto del logo en blanco */
 }
-div .post img{
-width: 150%;
-height: 50rem;
+.navbar-brand {
+    font-size: 1.5rem;
 }
-div .post h2, .post p{
-    padding: 5px;
+
+.btn-success {
+    /* Color de los botones para que coincida con el logo o un color de acción */
+    background-color: #C13584 !important; 
+    border-color: #C13584 !important;
+    font-weight: bold;
 }
-div .container{
-width: 100%;
-height: 100%;
-margin: 0;
+.btn-secondary { /* Botón del dropdown (Configuración) */
+    background-color: #C13584 !important;
+    border-color: #C13584 !important;
+}
+.btn-secondary:focus, .btn-secondary:active {
+    background-color: #9C2A6B !important;
+    border-color: #9C2A6B !important;
+}
+
+/* 2. ESTILOS DE LOS POSTS */
+
+/* Contenedor del post: Centrado y ancho fijo para look IG */
+.post {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo estándar de posts IG */
+    background: white;
+    border: 1px solid #DBDBDB;
+    border-radius: 3px;
+    box-sizing: border-box; /* Asegura que padding y border no cambien el ancho */
+}
+
+/* Encabezado del post (ej. nombre de usuario y ubicación/fecha) */
+.post-header {
+    height: 60px;
+}
+
+/* Contenedor de la imagen */
+.post-img {
+    width: 100%;
+    /* Altura definida por la imagen, pero podemos asegurarnos de que no haya saltos */
+    /* Usaremos imágenes de 600x400 para un look rectangular */
+}
+
+/* La imagen debe ocupar el 100% del contenedor */
+.post-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Cuerpo y acciones (Me gusta, Comentar, etc.) */
+.post-body .post-actions i {
+    color: #262626; /* Color de íconos de Instagram */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.post-body .post-actions i:hover {
+    color: #4CAF50; /* Un color de hover para hacerlo chulo */
 }
